@@ -1,0 +1,33 @@
+version: '3.9'
+
+services:
+  polyvox:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "7860:7860"   # Gradio UI
+      - "8765:8765"   # WebSocket signaling
+    volumes:
+      - ../voice_profiles:/app/voice_profiles
+      - ../models:/app/models
+      - ../logs:/app/logs
+    environment:
+      - WHISPER_MODEL=base
+      - NLLB_MODEL=facebook/nllb-200-distilled-600M
+      - DEVICE=cpu
+      - GRADIO_SHARE=false
+    restart: unless-stopped
+
+  # Optional: GPU variant
+  # polyvox-gpu:
+  #   build:
+  #     context: ..
+  #     dockerfile: docker/Dockerfile.gpu
+  #   runtime: nvidia
+  #   environment:
+  #     - DEVICE=cuda
+  #     - COMPUTE_TYPE=float16
+  #   ports:
+  #     - "7860:7860"
+  #     - "8765:8765"

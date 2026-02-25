@@ -1,0 +1,56 @@
+# PolyVox — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# ─── UI ───────────────────────────────────────────
+gradio>=4.20.0
+gradio-webrtc>=0.0.22
+
+# ─── Speech Recognition ───────────────────────────
+openai-whisper>=20231117
+faster-whisper>=1.0.0          # Optional: 4x faster on CPU
+torch>=2.1.0
+torchaudio>=2.1.0
+
+# ─── Translation ──────────────────────────────────
+transformers>=4.38.0
+sentencepiece>=0.1.99
+sacremoses>=0.0.53
+
+# ─── Voice Cloning + TTS ──────────────────────────
+TTS>=0.22.0                    # Coqui TTS (includes XTTS-v2)
+
+# ─── Audio Processing ─────────────────────────────
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.1
+librosa>=0.10.1
+pydub>=0.25.1
+pyaudio>=0.2.13
+webrtcvad>=2.0.10
+silero-vad>=4.0.0
+
+# ─── Real-Time / WebRTC ───────────────────────────
+aiohttp>=3.9.0
+aiofiles>=23.2.1
+aiortc>=1.6.0
+websockets>=12.0
+python-socketio>=5.11.0
+aiohttp-cors>=0.7.0
+
+# ─── Session / State Management ───────────────────
+redis>=5.0.0                   # Optional: for multi-process rooms
+pydantic>=2.5.0
+python-multipart>=0.0.6
+uuid>=1.30
+
+# ─── Utilities ────────────────────────────────────
+python-dotenv>=1.0.0
+loguru>=0.7.2
+tqdm>=4.66.0
+huggingface-hub>=0.20.0
+accelerate>=0.26.0
+
+# ─── Testing ──────────────────────────────────────
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+httpx>=0.26.0
